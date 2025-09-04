@@ -1,0 +1,288 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adrian Vazquez — Freelance Web Developer</title>
+  <meta name="description" content="Freelance web developer offering website design, development, maintenance and SEO services. Secure card payments via Stripe." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Adrian Vazquez — Freelance Web Developer" />
+  <meta property="og:description" content="Fast, responsive websites and web apps for small businesses and startups." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --muted: #9aa4b2;
+      --text: #e6edf7;
+      --brand: #6ee7b7;
+      --brand-2: #60a5fa;
+      --border: #1f2937;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius-xl: 1.25rem;
+      --radius-lg: .875rem;
+      --maxw: 1100px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial; line-height:1.6; }
+    a { color: var(--brand-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width:100%; max-width: var(--maxw); margin:0 auto; padding: 0 20px; }
+
+    header { position: sticky; top: 0; backdrop-filter: saturate(180%) blur(8px); background: rgba(11,15,23,.7); border-bottom: 1px solid var(--border); z-index: 50; }
+    .nav { display:flex; align-items:center; justify-content:space-between; height:64px; }
+    .brand { font-weight:700; letter-spacing:.2px; display:inline-flex; align-items:center; gap:10px; }
+    .brand .dot { width:10px; height:10px; border-radius:999px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 0 18px rgba(110,231,183,.55); }
+    .nav a { margin-left:18px; color:var(--muted); }
+    .nav a:hover { color:var(--text); }
+
+    .hero { padding:72px 0 36px; }
+    .hero-card {
+      background: radial-gradient(1200px 600px at 90% -20%, rgba(96,165,250,.08), transparent 60%),
+                  radial-gradient(800px 400px at -10% 10%, rgba(110,231,183,.06), transparent 60%),
+                  var(--panel);
+      border:1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow);
+      padding:40px; display:grid; grid-template-columns:1.2fr .8fr; gap:32px; align-items:center;
+    }
+    .eyebrow { color:var(--muted); font-size:.9rem; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:8px 0 14px; font-size: clamp(1.8rem, 2.6vw + 1rem, 3rem); line-height:1.15; }
+    .lead { color:#cbd5e1; font-size:1.05rem; }
+    .cta-row { margin-top:20px; display:flex; gap:12px; flex-wrap:wrap; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color:#041017; font-weight:700; padding:12px 18px; border-radius: var(--radius-lg);
+      border:none; cursor:pointer; box-shadow: var(--shadow); transition: transform .06s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration:none; }
+    .btn.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+    section { padding:42px 0; }
+    .section-card { background:var(--panel); border:1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow); padding:28px; }
+    h2 { margin:0 0 16px; font-size: clamp(1.3rem, 1.4vw + .9rem, 2rem); }
+    .muted { color:var(--muted); }
+
+    .grid-3 { display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; }
+    .service { background:#0e1524; border:1px solid var(--border); border-radius:.9rem; padding:18px; }
+    .service h3 { margin:0 0 8px; font-size:1.1rem; }
+
+    .portfolio { display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; }
+    .card { background:#0e1524; border:1px solid var(--border); border-radius:.9rem; overflow:hidden; }
+    .thumb { aspect-ratio: 16/10; background: linear-gradient(135deg, rgba(110,231,183,.2), rgba(96,165,250,.2)); }
+    .card-body { padding:14px 16px; }
+    .card-title { margin:0 0 6px; font-weight:600; }
+    .tag { display:inline-block; font-size:.8rem; color:var(--muted); border:1px solid var(--border); padding:2px 8px; border-radius:999px; }
+
+    .pricing { display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; }
+    .price { background:#0e1524; border:1px solid var(--border); border-radius:.9rem; padding:18px; display:grid; gap:10px; }
+    .price .amount { font-size:1.6rem; font-weight:800; }
+    .price ul { margin:0; padding-left:18px; color:#cbd5e1; }
+
+    .contact-grid { display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
+    .contact-card { background:#0e1524; border:1px solid var(--border); border-radius:.9rem; padding:18px; }
+    .contact-card p { margin:6px 0; }
+
+    footer { padding:30px 0 60px; color:var(--muted); }
+
+    @media (max-width: 980px) {
+      .hero-card { grid-template-columns: 1fr; }
+      .grid-3, .portfolio, .pricing { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-3, .portfolio, .pricing { grid-template-columns: 1fr; }
+      .hero-card { padding:24px; }
+      .section-card { padding:20px; }
+    }
+  </style>
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Adrian Vazquez — Freelance Web Developer",
+    "areaServed": "US",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "400 HUMMINGBIRD LN",
+      "addressLocality": "KATHLEEN",
+      "addressRegion": "GA",
+      "postalCode": "31047",
+      "addressCountry": "US"
+    },
+    "email": "mailto:Vazquez199831@outlook.com",
+    "telephone": "+1-559-827-1880",
+    "url": "https://example.com"
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="dot"></span><span>Adrian Vazquez</span></div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a href="#refunds">Refunds</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <div class="eyebrow">Freelance Web Developer (US)</div>
+          <h1>Clean, fast, conversion-focused websites.</h1>
+          <p class="lead">I build responsive websites and web apps for small businesses and startups. From landing pages to custom dashboards — shipped on time and maintained with care.</p>
+          <div class="cta-row">
+            <!-- Replace with your real Stripe Payment Link -->
+            <a class="btn" href="https://buy.stripe.com/test_1234567890" target="_blank" rel="noopener">Pay with Card</a>
+            <a class="btn secondary" href="#contact">Free consultation</a>
+          </div>
+          <p class="muted" style="margin-top:10px;">First-time clients: safe card payments via Stripe. Sales tax added where applicable.</p>
+        </div>
+        <aside class="hero-aside">
+          <div class="contact-card">
+            <p><b>Name:</b> Adrian Vazquez</p>
+            <p><b>Email:</b> <a href="mailto:Vazquez199831@outlook.com">Vazquez199831@outlook.com</a></p>
+            <p><b>Phone (US):</b> +1 (559) 827-1880</p>
+            <p><b>Location:</b> 400 HUMMINGBIRD LN, KATHLEEN, GA 31047</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-card">
+        <h2>Services</h2>
+        <p class="muted">Flexible engagement: fixed-price, hourly, or monthly retainer.</p>
+        <div class="grid-3" style="margin-top: 14px;">
+          <div class="service">
+            <h3>Website Development</h3>
+            <p>WordPress or custom code. SEO-friendly, responsive and fast.</p>
+          </div>
+          <div class="service">
+            <h3>UI/UX & Landing Pages</h3>
+            <p>Modern, accessible interfaces designed to convert.</p>
+          </div>
+          <div class="service">
+            <h3>Maintenance & Support</h3>
+            <p>Updates, backups, uptime checks and minor content changes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="section-card">
+        <h2>Portfolio</h2>
+        <p class="muted">A few recent projects (screens or links).</p>
+        <div class="portfolio" style="margin-top: 14px;">
+          <article class="card">
+            <div class="thumb"></div>
+            <div class="card-body">
+              <div class="card-title">Fashion brand shop</div>
+              <span class="tag">E-commerce</span>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb"></div>
+            <div class="card-body">
+              <div class="card-title">Consulting agency site</div>
+              <span class="tag">Business</span>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb"></div>
+            <div class="card-body">
+              <div class="card-title">Artist portfolio</div>
+              <span class="tag">Portfolio</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-card">
+        <h2>Pricing</h2>
+        <p class="muted">Starter packages for new clients. Final quotes depend on scope.</p>
+        <div class="pricing" style="margin-top: 14px;">
+          <div class="price">
+            <div class="amount">$149</div>
+            <div>Landing Page</div>
+            <ul>
+              <li>Single page</li>
+              <li>Mobile-friendly</li>
+              <li>Basic analytics</li>
+            </ul>
+          </div>
+          <div class="price">
+            <div class="amount">$499</div>
+            <div>Business Website</div>
+            <ul>
+              <li>Up to 5 pages</li>
+              <li>Contact form</li>
+              <li>On-page SEO</li>
+            </ul>
+          </div>
+          <div class="price">
+            <div class="amount">$29/mo</div>
+            <div>Maintenance</div>
+            <ul>
+              <li>Updates & backups</li>
+              <li>Security checks</li>
+              <li>Minor edits</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-card">
+        <h2>Contact</h2>
+        <div class="contact-grid" style="margin-top: 14px;">
+          <div class="contact-card">
+            <p><b>Email:</b> <a href="mailto:Vazquez199831@outlook.com">Vazquez199831@outlook.com</a></p>
+            <p><b>Phone (US):</b> +1 (559) 827-1880</p>
+            <p><b>Address:</b> 400 HUMMINGBIRD LN, KATHLEEN, GA 31047</p>
+          </div>
+          <div class="contact-card">
+            <p><b>Business entity:</b> Individual / Sole Proprietor (US)</p>
+            <p><b>Payments:</b> Stripe (card, Apple Pay, Google Pay)</p>
+            <p><b>Availability:</b> Mon–Fri, 9am–6pm (ET)</p>
+            <p><b>Response time:</b> within 24 hours</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="refunds">
+      <div class="section-card">
+        <h2>Refund Policy</h2>
+        <p>Refunds are available within <b>14 days</b> of payment if no work has been delivered. If work has started, partial refunds may be provided depending on the amount of completed work.</p>
+        <p>To request a refund, contact <a href="mailto:Vazquez199831@outlook.com">Vazquez199831@outlook.com</a> with your payment reference. Refunds are processed to the original payment method.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>&copy; <span id="y"></span> Adrian Vazquez. All rights reserved.</div>
+      <div>Website URL listed for payment verification and Stripe review.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+  <noscript>JavaScript is disabled — the site works, but certain enhancements are limited.</noscript>
+</body>
+</html>
